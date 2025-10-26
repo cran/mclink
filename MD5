@@ -1,4 +1,5 @@
-da7a8436021d5f849ed408a56ae4f19e *DESCRIPTION
+84bed6565cf06c651255982b405029b7 *ChangeLog
+37a1e5b2a74d29230b9fe403b999868a *DESCRIPTION
 471bf6c1bf9e9182745365c0ebe115d8 *NAMESPACE
 19e533f6a7b2d8a427fa834f4d9ed530 *R/add_rows_if_not_exists.R
 5c79f140d109675a7aa7f9dfcee17774 *R/ata_cal.R
@@ -9,7 +10,7 @@ d2b6a23ebf15272ce0e7bddb4a4b93b9 *R/escape_special_chars.R
 1dc34bb8b252f6084ee327079d03351f *R/extract_inner_brackets.R
 fc0d6b0c8c6127679a54de45d8e7705f *R/globals.R
 a5b56c2469fe3aef4ccd82ab53a8cb64 *R/group_ko_by_module.R
-1af4127701c1946ee9d94a619b035cdd *R/mclink.R
+c78f6ebcecdcb7940046dc8c73b95569 *R/mclink.R
 3ace8a3bc4e461c539158f61c8fda0de *R/merge_module_name.R
 92f5fa30307623e97742068a65ebca48 *R/process_all_modules.R
 7a0fa85889254b299e61c63f17cb3cb9 *R/process_all_pathways.R
@@ -24,11 +25,11 @@ e00e367aede3cf85246b44b9cf8218be *R/process_module_step.R
 32d64308179aa88b9ee96eeeadbb92bb *R/process_step_direct.R
 bad6bfe6047fe71d23343a5c77a4152b *R/process_step_plus.R
 7b8e7774dc5ffc23781d0a4b0c6e1d63 *R/process_step_space.R
-e253746ba4354add1fed7babd344b77b *R/read_and_process_KO_table.R
+1d08de1489617eae78029bbda121ea5f *R/read_and_process_KO_table.R
 62c67fc35dbc7fab20a5b15219d492a3 *R/read_and_process_pathway_infor.R
 90f7ed1800d0a17ff55a962dff0bedde *R/remove_outer_brackets.R
 aeddf00b3ef0d1c2579ae112286fef15 *R/zzz.R
-8936034b109ff10bc07ac0217f950a76 *README.md
+31c2762037a68cc3b13f6275a2b75c83 *README.md
 eb103b0eda339e8c784ce3d2e65892a3 *data/KO_Sample_wide.rda
 bbffae33b13493b491859d9bc1ae37f3 *data/KO_pathway_ref.rda
 9fb458e805f8387bed6f7397f3590c66 *man/KO_Sample_wide.Rd
@@ -40,7 +41,7 @@ ed32133f079e0239c7fe99b833182874 *man/create_sub_module_sample.Rd
 4e8a8bab7f386b18506021763a91826f *man/escape_special_chars.Rd
 4f1adbe77a3a991388413a0d4be763ff *man/extract_inner_brackets.Rd
 9e274c21a3d8f101e1552bff3c666bbc *man/group_ko_by_module.Rd
-1821020aae42d2a12fc30bdcfab9cb63 *man/mclink.Rd
+2066c315f2af2255d66f2758bb44c6b5 *man/mclink.Rd
 121c0a4e6b0ae03696a8c8537cd64372 *man/merge_module_name.Rd
 1c53d48137d865646003ed06ec8c302c *man/process_all_modules.Rd
 8e0e1baf4e4b6d89e501202623698997 *man/process_all_pathways.Rd

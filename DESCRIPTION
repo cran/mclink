@@ -1,6 +1,6 @@
 Package: mclink
 Title: Metabolic Pathway Completeness and Abundance Calculation
-Version: 1.1
+Version: 1.1.1
 Authors@R: 
     person(given = "Liuyang",
            family = "Li",
@@ -23,8 +23,8 @@ Depends: R (>= 3.5)
 LazyData: false
 Config/check/use_internal_tz: TRUE
 NeedsCompilation: no
-Packaged: 2025-08-19 10:17:04 UTC; Administrator
+Packaged: 2025-10-25 14:51:32 UTC; Administrator
 Author: Liuyang Li [aut, cre] (ORCID: <https://orcid.org/0000-0001-6004-9437>)
 Maintainer: Liuyang Li <cyanobacteria@yeah.net>
 Repository: CRAN
-Date/Publication: 2025-08-22 18:20:06 UTC
+Date/Publication: 2025-10-26 18:40:02 UTC

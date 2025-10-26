@@ -11,6 +11,21 @@ NULL  #
 #' Can use either built-in KEGG datasets or user-provided data frames. Output includes pathway coverage
 #' metrics and detected KOs in each pathway/module.
 #'
+#' The distill analysis of KEGG Module coverage is calculated based on the abundance or presence of KOs
+#' in a given module, as per the KEGG Module Definition. In detail, the coverage of a KEGG Module is
+#' determined by first dividing a set of KOs into distinct steps. The coverage for each step is then
+#' calculated separately, and summarized as the coverage of this KEGG Module. When calculating coverage,
+#' spaces or plus signs connecting KO numbers are interpreted as AND operators, while commas are
+#' interpreted as OR operators. For instance, to calculate the completeness for the
+#' module M00020: “K00058 K00831 (K01079, K02203, K22305)”:
+#' 1. Convert the abundance table of KOs into a 0-1 matrix.
+#' 2. Consider K00058 as step 1, K00831 as step 2, and (K01079, K02203, K22305) as step 3.
+#' 3. Calculate the `maximum` (or `minimum`, `mean`) value of step 3 (K01079, K02203, K22305).
+#'    If presence of any KO indicates completeness, calculate the `maximum` value;
+#'    If all KOs must be resent for completeness, calculate the `minimum` value.
+#'    For a moderate approach, calculate the `mean` value.
+#' 4. Use this value along with the values of step 1 and step 2 to calculate the average value,
+#'    representing the completeness of the module M00020.
 #' @param ref Pathway information data frame. When `NULL` (default),
 #'        uses the built-in \code{\link{KO_pathway_ref}} dataset. Must contain the
 #'        same columns as the built-in dataset if providing custom data.
@@ -21,16 +36,16 @@ NULL  #
 #'          \item "completeness" (binary presence/absence, default)
 #'          \item "abundance" (weighted by KO abundance)
 #'        }
-#' @param plus_scale_method Scaling method for plus-separated KOs (subunits/complexes):
+#' @param plus_scale_method Scaling method for plus-separated KOs (K1+K2+...) (Enzyme subunits/Protein complexes):
 #'        \itemize{
-#'          \item "mean" - Moderate approach (default)
-#'          \item "min" - Rigorous/conservative estimate
-#'          \item "max" - Liberal estimate
+#'          \item "mean" - Moderate approach (default), calculates average value of all components
+#'          \item "min" - Rigorous/conservative estimate, uses lowest value (all components must be present)
+#'          \item "max" - Liberal estimate, uses highest value (any component indicates completeness)
 #'        }
-#' @param comma_scale_method Scaling method for comma-separated KOs (isoforms/alternatives):
+#' @param comma_scale_method Scaling method for comma-separated KOs (K1,K2,...) (Gene isoforms/Alternative pathways):
 #'        \itemize{
-#'          \item "max" - For completeness analysis (default)
-#'          \item "sum" - For abundance analysis
+#'          \item "max" - For completeness analysis (default), any component indicates functional pathway
+#'          \item "sum" - For abundance analysis, sums all functionally equivalent variants
 #'        }
 #' @param out_dir Output directory path. If `NULL` (default), results are only
 #'        returned as R objects without writing files.
@@ -142,7 +157,7 @@ mclink <- function(ref = NULL,
       log_entry('Summarizing present KOs of respective modules...')
     ))
   Module_Sample_KO_list = group_ko_by_module(pathway_infor, Sample_KO_abundance) %>%
-    {.[match(rownames(Module_Sample_coverage), rownames(.)), match(colnames(Module_Sample_coverage), colnames(.))]}
+    {.[match(rownames(Module_Sample_coverage), rownames(.)), match(colnames(Module_Sample_coverage), colnames(.)), drop = FALSE]}
   mc_detected_KOs = Module_Sample_KO_list %>%
     {tibble::rownames_to_column(., var = "Module_Name")} %>%
     {base::merge(module_level, ., by = "Module_Name", all.x = T)} %>%
