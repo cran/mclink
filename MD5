@@ -1,10 +1,10 @@
-84bed6565cf06c651255982b405029b7 *ChangeLog
-37a1e5b2a74d29230b9fe403b999868a *DESCRIPTION
+b6b6e78ff7a46057c7f5199613da57b1 *ChangeLog
+a979a9c689e5e4e12b001510bfff2f2d *DESCRIPTION
 471bf6c1bf9e9182745365c0ebe115d8 *NAMESPACE
 19e533f6a7b2d8a427fa834f4d9ed530 *R/add_rows_if_not_exists.R
 5c79f140d109675a7aa7f9dfcee17774 *R/ata_cal.R
 fbce34e252ad3f254688844c3c264ba8 *R/convert_abundance_to_presence.R
-e63c739e06bde0992b06af975d411329 *R/create_sub_module_sample.R
+f1d3e8448ef0097ce8a4ee88beedc63d *R/create_sub_module_sample.R
 a7ada6a40621508c862299e4a299d0dd *R/data.R
 d2b6a23ebf15272ce0e7bddb4a4b93b9 *R/escape_special_chars.R
 1dc34bb8b252f6084ee327079d03351f *R/extract_inner_brackets.R
@@ -13,7 +13,7 @@ a5b56c2469fe3aef4ccd82ab53a8cb64 *R/group_ko_by_module.R
 c78f6ebcecdcb7940046dc8c73b95569 *R/mclink.R
 3ace8a3bc4e461c539158f61c8fda0de *R/merge_module_name.R
 92f5fa30307623e97742068a65ebca48 *R/process_all_modules.R
-7a0fa85889254b299e61c63f17cb3cb9 *R/process_all_pathways.R
+abffa51e4fd7669ce2a5396906d33b85 *R/process_all_pathways.R
 a7662a924ec1b9410c5c00c40ae57f52 *R/process_module_brackets.R
 20ca2e2b5a8de99ac9c8714fc22eaa1f *R/process_module_definition.R
 c4e161116ce73849ebdbe9d64d4ae680 *R/process_module_loop_comma.R
