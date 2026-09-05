@@ -1,6 +1,6 @@
 Package: mclink
 Title: Metabolic Pathway Completeness and Abundance Calculation
-Version: 1.1.2
+Version: 1.3.1
 Authors@R: 
     person(given = "Liuyang",
            family = "Li",
@@ -17,14 +17,14 @@ BugReports: https://github.com/LiuyangLee/mclink/issues
 License: GPL-3
 Encoding: UTF-8
 RoxygenNote: 7.3.2
-Imports: data.table (>= 1.17.8), dplyr (>= 1.1.4), stringr (>= 1.5.1),
-        tibble (>= 3.2.1), utils
+Imports: data.table (>= 1.17.8), dplyr (>= 1.1.4), matrixStats (>=
+        1.0.0), parallel, stringr (>= 1.5.1), tibble (>= 3.2.1), utils
 Depends: R (>= 3.5)
 LazyData: false
 Config/check/use_internal_tz: TRUE
 NeedsCompilation: no
-Packaged: 2026-07-20 07:41:24 UTC; Administrator
+Packaged: 2026-09-05 15:12:19 UTC; Administrator
 Author: Liuyang Li [aut, cre] (ORCID: <https://orcid.org/0000-0001-6004-9437>)
 Maintainer: Liuyang Li <cyanobacteria@yeah.net>
 Repository: CRAN
-Date/Publication: 2026-07-20 08:00:02 UTC
+Date/Publication: 2026-09-05 15:40:08 UTC

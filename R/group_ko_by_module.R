@@ -14,23 +14,40 @@
 #'         - Empty strings for modules with no detected KOs
 #' @export
 group_ko_by_module <- function(pathway_infor, Sample_KO_abundance) {
-  replace_values <- function(df) {
-    df[] <- lapply(df, function(x) {
-      ifelse(x == 1, df$Orthology_Entry, ifelse(x == 0, "", x))
-    })
-    return(df)
+  pres = convert_abundance_to_presence(Sample_KO_abundance)
+  sample_cols = setdiff(colnames(pres), "Orthology_Entry")
+
+  # KO -> module map, sorted by Orthology_Entry to reproduce the row order of the
+  # former base::merge() pipeline (KOs are pasted in that order within each module)
+  map = unique(pathway_infor[, c("Orthology_Entry", "Module_Name")])
+  map = map[order(map$Orthology_Entry), , drop = FALSE]
+
+  row_idx = match(map$Orthology_Entry, rownames(pres))
+  found = !is.na(row_idx)
+  found_idx = row_idx[found]
+
+  modules = sort(unique(map$Module_Name))
+  grp = match(map$Module_Name, modules)  # module group index per map row
+  ko_names = map$Orthology_Entry
+  n_map = nrow(map)
+
+  # Sparse paste: only KOs that are actually present (or NA) touch split/paste;
+  # everything else is the pre-filled empty string
+  out = matrix("", nrow = length(modules), ncol = length(sample_cols),
+               dimnames = list(modules, sample_cols))
+  for (j in seq_along(sample_cols)) {
+    col_j = pres[[sample_cols[j]]]
+    v = numeric(n_map)
+    v[found] = col_j[found_idx]
+    is_one = v == 1
+    ii = which(is_one %in% TRUE | is.na(is_one))
+    if (length(ii) > 0) {
+      strings = ko_names[ii]
+      strings[is.na(is_one[ii])] = "NA"  # NA abundances become the literal string "NA"
+      parts = split(strings, grp[ii])
+      out[as.integer(names(parts)), j] = vapply(parts, function(x) paste(x[x != ""], collapse = " "),
+                                                character(1))
+    }
   }
-  Sample_ko_group_by_module = Sample_KO_abundance %>%
-    {convert_abundance_to_presence(.)} %>%
-    {dplyr::select(., -c(Orthology_Entry))} %>%
-    {add_rows_if_not_exists(., add_rows = unique(pathway_infor$Orthology_Entry))} %>%
-    {dplyr::mutate(., Orthology_Entry = rownames(.))} %>%
-    {base::merge(., unique(pathway_infor[, c("Orthology_Entry","Module_Name")]), all.x = T, by = 'Orthology_Entry')} %>%
-    {replace_values(.)} %>%
-    {dplyr::select(., -Orthology_Entry)}  %>%
-    dplyr::group_by(Module_Name) %>%
-    dplyr::summarize(dplyr::across(dplyr::everything(), ~paste(.[. != ""], collapse = " "))) %>%
-    dplyr::ungroup(.) %>%
-    tibble::column_to_rownames(., 'Module_Name')
-  return(Sample_ko_group_by_module)
+  data.frame(out, check.names = FALSE, stringsAsFactors = FALSE)
 }
